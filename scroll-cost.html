@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Scroll-Cost: ไถฟีดวันละกี่ชั่วโมง เวลานั้นแลกอะไรได้</title>
+<meta name="claude:search" content="เครื่องคำนวณค่าเสียโอกาสจากการไถ TikTok และ Instagram ใส่จำนวนชั่วโมงต่อวัน แล้วดูว่าเวลานั้นแปลงเป็นหนังสือ คอร์ส ภาษา และการออกกำลังกายได้เท่าไร พร้อมภารกิจ 24 ชั่วโมงให้สะสมเหรียญ หน้าตาสดใสแบบแอปเกมสะสมเหรียญสีฟ้าเขียว คล้าย Unrot และ Duolingo">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--sky-a:#1f9bf0;--sky-b:#72d2ff;--hill:#5db833;--sheet:#ffffff;--ink:#17201a;--muted:#66726b;--track:#eceeed;--chip:#e3f6d9;--chip-ink:#357f1c;--card:#ffffff;--line:#e6ebe7;--green:#62b834;--green-d:#3f9a22;--amber:#f7b928;--purple:#a855f7;--pink:#f472b6;--blue:#3aa5f5;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sky-a:#0a3560;--sky-b:#16638f;--hill:#2f7a1f;--sheet:#1a221d;--ink:#eef4ef;--muted:#9aa9a0;--track:#2c3730;--chip:#27412b;--chip-ink:#a2e582;--card:#222d26;--line:#31403a;color-scheme:dark}}
+:root[data-theme="dark"]{--sky-a:#0a3560;--sky-b:#16638f;--hill:#2f7a1f;--sheet:#1a221d;--ink:#eef4ef;--muted:#9aa9a0;--track:#2c3730;--chip:#27412b;--chip-ink:#a2e582;--card:#222d26;--line:#31403a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Prompt','Noto Sans Thai',system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--sky-a),var(--sky-b) 340px,var(--hill) 340px);background-color:var(--hill);overflow-x:hidden;line-height:1.5}
+.wrap{max-width:460px;margin:0 auto;padding:28px 16px 40px}
+h1{color:#fff;font-size:clamp(28px,8.4vw,38px);line-height:1.2;font-weight:700;margin:8px 8px 26px;letter-spacing:-.01em}
+.phone{background:var(--green);border-radius:36px 36px 28px 28px;border:5px solid var(--sheet);overflow:visible;position:relative}
+.top{display:flex;justify-content:space-between;align-items:flex-start;padding:20px 22px 0;color:#fff}
+.top small{display:block;opacity:.85;font-size:15px}
+.top b{font-size:28px;font-weight:700;line-height:1.2}
+.pill{background:rgba(255,255,255,.2);border-radius:99px;padding:5px 12px;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stat{background:var(--card);border-radius:24px;margin:16px 16px -64px;padding:16px 18px 18px;border:1px solid var(--line);transform:rotate(-1.6deg);box-shadow:0 10px 24px rgba(0,60,20,.22);position:relative;z-index:2}
+.stat .row{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.big{font-size:40px;font-weight:700;line-height:1.1}
+.big span{font-size:20px;color:var(--muted);font-weight:500}
+.mini{font-size:13px;color:var(--muted)}
+.tiers{display:flex;gap:12px;text-align:center;font-size:13px;color:var(--muted)}
+.tiers div{display:flex;flex-direction:column;align-items:center}
+.tiers .md{margin:0 0 2px;width:26px;height:31px}
+.bar{height:12px;background:var(--track);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--c,var(--green));width:0;transition:width .45s ease}
+.stat .bar{margin-top:12px;height:10px}
+.sheet{background:var(--sheet);border-radius:28px;padding:84px 16px 22px;position:relative;z-index:1}
+.md{display:inline-block;width:18px;height:22px;border-radius:5px 5px 11px 11px;margin-left:3px;background:var(--m);box-shadow:inset 0 -3px 0 rgba(0,0,0,.16),inset 0 2px 0 rgba(255,255,255,.4)}
+.md.b{--m:linear-gradient(#dca06a,#b8743f)}.md.s{--m:linear-gradient(#eef0f4,#b3bac5)}.md.g{--m:linear-gradient(#ffe070,#e6a600)}
+.md.off{background:none;box-shadow:none;border:2px dashed var(--line)}
+h2{font-size:20px;margin:0 0 4px;font-weight:600}
+.card{border:1px solid var(--line);border-radius:22px;padding:16px;background:var(--card)}
+.slider{margin-bottom:26px}
+.slider .hd{display:flex;justify-content:space-between;align-items:baseline}
+.slider .hd b{font-size:32px;font-weight:700}
+input[type=range]{width:100%;height:36px;accent-color:var(--green);margin:6px 0 2px}
+.presets{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:inherit;font-size:14px;border:2px solid transparent;background:var(--chip);color:var(--chip-ink);border-radius:99px;padding:5px 15px;cursor:pointer;min-height:36px}
+.chip[aria-pressed=true]{border-color:var(--green);font-weight:600}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}
+.it{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:22px;background:var(--card);margin-bottom:12px}
+.ic{flex:none;width:50px;height:50px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:color-mix(in srgb,var(--c) 20%,var(--card))}
+.bd{flex:1;min-width:0}
+.bd .t{display:flex;justify-content:space-between;gap:8px;font-size:15px;font-weight:500;line-height:1.35}
+.bd .t em{font-style:normal;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bd .bar{margin:6px 0 4px;height:10px}
+.bd .n{font-size:12.5px;color:var(--muted)}
+.mds{flex:none;display:flex}
+.note{font-size:12.5px;color:var(--muted);margin:4px 4px 0}
+#challenge{margin-top:30px}
+.cta{font:inherit;font-weight:600;font-size:17px;width:100%;border:0;border-radius:18px;padding:15px;color:#fff;background:var(--green);box-shadow:0 4px 0 var(--green-d);cursor:pointer;min-height:52px}
+.cta:active{transform:translateY(3px);box-shadow:0 1px 0 var(--green-d)}
+.cta.ghost{background:none;color:var(--muted);box-shadow:none;font-weight:500;font-size:14px;padding:8px;min-height:40px;margin-top:6px}
+.task{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:18px;margin-bottom:10px;cursor:pointer;background:var(--card)}
+.task input{width:22px;height:22px;accent-color:var(--green);flex:none}
+.task.on span{text-decoration:line-through;color:var(--green)}
+.cta:focus-visible,.chip:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.ch-top{display:flex;justify-content:space-between;align-items:center;margin:10px 0 12px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}.cta:active{transform:none}}
+@media (max-width:380px){.tiers{gap:8px}.big{font-size:34px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>ไถฟีดวันละกี่ชั่วโมง? ลองดูว่าเวลานั้นแลกเป็นอะไรได้บ้าง <span class="md b"></span><span class="md s"></span><span class="md g"></span></h1>
+
+<section class="phone">
+  <div class="top">
+    <div><small>Scroll-Cost</small><b>ไถวันละ <span id="hv">3</span> ชม.</b></div>
+    <div class="pill" id="pill">ภารกิจ 24 ชม.</div>
+  </div>
+
+  <div class="stat">
+    <div class="row">
+      <div>
+        <div class="big"><span id="yr">0</span> <span>ชม./ปี</span></div>
+        <div class="mini">เท่ากับ <b id="days">0</b> วันเต็ม ไม่กินไม่นอน<br>ใน 10 ปี หายไป <b id="dec">0</b> วัน</div>
+      </div>
+      <div class="tiers" aria-label="เหรียญที่เวลานี้แลกได้">
+        <div><i class="md b"></i><span id="tb">0</span></div>
+        <div><i class="md s"></i><span id="ts">0</span></div>
+        <div><i class="md g"></i><span id="tg">0</span></div>
+      </div>
+    </div>
+    <div class="mini" style="margin-top:10px">เหรียญที่เวลานี้แลกได้ <b id="tot">0</b>/15</div>
+    <div class="bar"><i id="tbar"></i></div>
+  </div>
+
+  <div class="sheet">
+    <div class="card slider">
+      <div class="hd"><span>ไถ TikTok/IG วันละ</span><b><span id="hv2">3</span> ชม.</b></div>
+      <input type="range" id="rng" min="0.5" max="12" step="0.5" value="3" aria-label="จำนวนชั่วโมงที่ไถต่อวัน">
+      <div class="presets" id="presets"></div>
+    </div>
+
+    <h2>เวลานี้ใน 1 ปี แลกได้</h2>
+    <div class="chips" id="cats"></div>
+    <div id="list"></div>
+    <p class="note">ค่าประมาณเพื่อให้เห็นภาพ: หนังสือเล่มละ 6 ชม., คอร์สออนไลน์ 20 ชม., ภาษาใหม่ถึงระดับคุยได้ 600 ชม., ทักษะใหม่ถึงระดับใช้งานได้ 100 ชม. เหรียญเงินเมื่อถึงครึ่งเป้า ทองเมื่อถึงเป้า</p>
+
+    <div id="challenge">
+      <h2>ภารกิจ 24 ชม. ปล่อยฟีดวันเดียว</h2>
+      <div class="mini" style="margin-bottom:12px">ทำให้ครบเพื่อเก็บเหรียญ แล้วเอาเวลาที่ได้คืนไปทำอย่างอื่น</div>
+      <div id="chBody"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const fmt=n=>n.toLocaleString('th-TH',{maximumFractionDigits:n<10?1:0});
+const ITEMS=[
+ {k:'brain',e:'📚',n:'อ่านหนังสือจบ',u:'เล่ม',per:6,goal:52,c:'#a855f7',note:'เป้า 1 เล่มต่อสัปดาห์'},
+ {k:'brain',e:'🎓',n:'เรียนคอร์สออนไลน์จบ',u:'คอร์ส',per:20,goal:12,c:'#3aa5f5',note:'เป้า 1 คอร์สต่อเดือน'},
+ {k:'skill',e:'🗣️',n:'ฝึกภาษาใหม่จนคุยได้',u:'ภาษา',per:600,goal:1,c:'#62b834',note:'เป้า 1 ภาษาต่อปี'},
+ {k:'skill',e:'💻',n:'ฝึกทักษะใหม่ใช้งานได้',u:'ทักษะ',per:100,goal:4,c:'#f7b928',note:'เป้า 1 ทักษะต่อไตรมาส'},
+ {k:'body',e:'🏃',n:'ออกกำลังกายครั้งละ 1 ชม.',u:'ครั้ง',per:1,goal:365,c:'#f472b6',note:'เป้า ทุกวันตลอดปี'}
+];
+const CATS=[['all','ทั้งหมด'],['brain','สมอง'],['skill','ทักษะ'],['body','ร่างกาย']];
+let h=3,cat='all';
+const tier=(v,g)=>v>=g?3:v>=g/2?2:v>=g/4?1:0;
+const md=n=>['b','s','g'].map((c,i)=>`<i class="md ${c}${i<n?'':' off'}"></i>`).join('');
+
+function render(){
+  const yr=h*365;
+  $('#hv').textContent=$('#hv2').textContent=fmt(h);
+  $('#yr').textContent=fmt(yr);
+  $('#days').textContent=fmt(yr/24);
+  $('#dec').textContent=fmt(h*152.08);
+  let tb=0,ts=0,tg=0,tot=0;
+  ITEMS.forEach(it=>{const t=tier(yr/it.per,it.goal);tot+=t;if(t>=1)tb++;if(t>=2)ts++;if(t>=3)tg++;});
+  $('#tb').textContent=tb;$('#ts').textContent=ts;$('#tg').textContent=tg;$('#tot').textContent=tot;
+  $('#tbar').style.width=(tot/15*100)+'%';
+  $('#list').innerHTML=ITEMS.filter(it=>cat==='all'||it.k===cat).map(it=>{
+    const v=yr/it.per;
+    return `<div class="it" style="--c:${it.c}"><div class="ic">${it.e}</div>
+      <div class="bd"><div class="t"><span>${it.n} <b>${fmt(v)}</b> ${it.u}</span><em>${fmt(v)}/${it.goal}</em></div>
+      <div class="bar" style="--c:${it.c}"><i style="width:${Math.min(v/it.goal,1)*100}%"></i></div>
+      <div class="n">${it.note}</div></div>
+      <div class="mds">${md(tier(v,it.goal))}</div></div>`;
+  }).join('');
+}
+$('#rng').oninput=e=>{h=+e.target.value;presets();render()};
+function presets(){
+  $('#presets').innerHTML=[1,3,5,8].map(p=>`<button class="chip" aria-pressed="${p===h}" data-h="${p}">${p} ชม.</button>`).join('');
+  $('#presets').querySelectorAll('button').forEach(b=>b.onclick=()=>{h=+b.dataset.h;$('#rng').value=h;presets();render()});
+}
+function cats(){
+  $('#cats').innerHTML=CATS.map(([k,l])=>`<button class="chip" aria-pressed="${k===cat}" data-k="${k}">${l}</button>`).join('');
+  $('#cats').querySelectorAll('button').forEach(b=>b.onclick=()=>{cat=b.dataset.k;cats();render()});
+}
+
+/* ภารกิจ 24 ชม. */
+const TASKS=[['🔕','ปิดแจ้งเตือน TikTok/IG ทั้งวัน'],['📱','ย้ายแอปออกจากหน้าจอแรก'],['📖','อ่านหนังสืออย่างน้อย 20 หน้า'],['🚶','เดินหรือขยับตัว 20 นาที'],['⏱️','ใช้โซเชียลรวมไม่เกิน 30 นาที']];
+const KEY='scrollcost.v1';
+let ch=null;
+try{ch=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!ch||!Array.isArray(ch.d))ch=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ch))}catch(e){}};
+const left=()=>ch.s+864e5-Date.now();
+const pad=n=>String(n).padStart(2,'0');
+function tick(){
+  if(!ch){$('#pill').textContent='ภารกิจ 24 ชม.';return}
+  const r=left();
+  if(r<=0){$('#pill').textContent='ครบ 24 ชม. แล้ว';return}
+  const s=Math.floor(r/1000);
+  $('#pill').textContent=`เหลือ ${pad(Math.floor(s/3600))}:${pad(Math.floor(s%3600/60))}:${pad(s%60)}`;
+}
+function rc(){
+  const b=$('#chBody');
+  if(!ch){
+    b.innerHTML='<button class="cta" id="go">รับภารกิจ 24 ชม.</button>';
+    $('#go').onclick=()=>{ch={s:Date.now(),d:[0,0,0,0,0]};save();rc();tick()};
+    return;
+  }
+  const n=ch.d.filter(Boolean).length,t=n>=5?3:n>=4?2:n>=2?1:0,over=left()<=0;
+  b.innerHTML=`<div class="card" style="margin-bottom:12px"><div class="ch-top"><b>ทำแล้ว ${n}/5 ข้อ</b><span class="mds">${md(t)}</span></div>
+    <div class="bar"><i style="width:${n/5*100}%"></i></div>
+    ${over?'<div class="mini" style="margin-top:8px">ครบ 24 ชม. แล้ว ดูเหรียญที่ได้ด้านบน แล้วลองเริ่มรอบใหม่ได้</div>':''}</div>`+
+    TASKS.map((x,i)=>`<label class="task${ch.d[i]?' on':''}"><input type="checkbox" data-i="${i}"${ch.d[i]?' checked':''}${over?' disabled':''}><span>${x[0]} ${x[1]}</span></label>`).join('')+
+    `<button class="cta ghost" id="rs">เริ่มรอบใหม่</button>`;
+  b.querySelectorAll('input').forEach(c=>c.onchange=()=>{ch.d[+c.dataset.i]=c.checked?1:0;save();rc()});
+  $('#rs').onclick=()=>{ch={s:Date.now(),d:[0,0,0,0,0]};save();rc();tick()};
+}
+presets();cats();render();rc();tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
